@@ -1,0 +1,6 @@
+{
+  "name": "云智破 - 破产案件一体化智慧云平台",
+  "description": "面向法院、破产管理人与债权人的破产重整及案件协同智慧云平台，赋能案件高效全流程数字化审理与线上办案协作。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
