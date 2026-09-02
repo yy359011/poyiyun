@@ -2,24 +2,24 @@
   <header id="header-nav" :class="['header-nav', { 'header-scrolled': isScrolled }]">
     <div class="yzp-container header-inner">
       <!-- 品牌 Logo -->
-      <a href="#hero" class="brand-logo" id="nav-brand-logo">
+      <router-link to="/" class="brand-logo" id="nav-brand-logo">
         <div class="logo-icon-wrapper">
           <img :src="logoImg" alt="云智破 Logo" class="logo-img" />
         </div>
-      </a>
+      </router-link>
 
       <!-- 导航链接 -->
       <nav class="nav-menu" id="nav-desktop-menu">
-        <a
+        <router-link
           v-for="item in navList"
           :key="item.href"
-          :href="item.href"
+          :to="navTo(item.href)"
           :class="['nav-link', { 'nav-link-active': activeSection === item.href.substring(1) }]"
           :id="'nav-link-' + item.href.replace('#', '')"
         >
           {{ item.name }}
           <span v-if="item.isHot" class="nav-hot-badge">NEW</span>
-        </a>
+        </router-link>
       </nav>
 
       <!-- 头部操作区与联系电话 -->
@@ -31,16 +31,6 @@
             <span class="hotline-number">400-820-9688</span>
           </div>
         </div>
-
-        <el-button
-          type="primary"
-          class="btn-demo-trigger"
-          id="btn-nav-demo"
-          @click="handleVisitDemo"
-        >
-          免费体验
-          <el-icon class="el-icon--right"><ArrowRight /></el-icon>
-        </el-button>
 
         <!-- 移动端汉堡菜单 -->
         <button
@@ -63,25 +53,17 @@
       custom-class="mobile-nav-drawer"
     >
       <div class="drawer-nav-list">
-        <a
+        <router-link
           v-for="item in navList"
           :key="item.href"
-          :href="item.href"
+          :to="navTo(item.href)"
           class="drawer-nav-item"
           @click="drawerVisible = false"
         >
           <span>{{ item.name }}</span>
           <el-tag v-if="item.isHot" size="small" type="danger" effect="plain">NEW</el-tag>
-        </a>
+        </router-link>
         <div class="drawer-action-wrap">
-          <el-button
-            type="primary"
-            class="w-full"
-            style="width: 100%; margin-top: 20px;"
-            @click="handleVisitDemo"
-          >
-            免费体验
-          </el-button>
           <div class="drawer-phone">
             <el-icon><PhoneFilled /></el-icon>
             400-820-9688 (7×24h 专家支持)
@@ -93,23 +75,41 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue';
+import { ref, onMounted, onUnmounted, watch, nextTick } from 'vue';
+import { useRoute } from 'vue-router';
 import { navList } from '../data/mockData';
 import logoImg from '../images/logo.png';
 
+const route = useRoute();
 const isScrolled = ref(false);
 const activeSection = ref('hero');
 const drawerVisible = ref(false);
 
-const handleVisitDemo = () => {
-  window.open('https://www.yunzhipo.com/', '_blank');
+// 生成 RouterLink 的 to：首页 hash 锚点 or 详情页先回首页
+const navTo = (href: string) => {
+  if (route.name === 'home') return { path: '/', hash: href };
+  return { path: '/', hash: href };
 };
+
+// 当路由切换到首页 + hash 时，等 DOM 渲染完再滚动
+watch(
+  () => route.fullPath,
+  async () => {
+    if (route.name === 'home' && route.hash) {
+      await nextTick();
+      const el = document.querySelector(route.hash);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+);
 
 const handleScroll = () => {
   isScrolled.value = window.scrollY > 20;
 
   // Scroll spy detection
-  const sections = ['hero', 'statistics', 'services', 'roles', 'testimonials', 'solutions', 'contact'];
+  const sections = ['hero', 'services', 'contact', 'news'];
   const scrollPosition = window.scrollY + 100;
 
   for (const section of sections) {

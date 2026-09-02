@@ -17,33 +17,23 @@
             <span class="badge-text">司法科技创新成果 · 全流程破产重整一体化SaaS平台</span>
           </div>
 
-          <!-- 主标题与副标题 -->
+          <!-- 主标题 -->
           <h1 class="hero-main-title">
             破产案件一体化<br />
             <span class="gradient-text">智慧协同云平台</span>
           </h1>
 
-          <p class="hero-desc">
-            深度融合《企业破产法》司法规程与现代数字科技。为<strong>法院法官、破产管理人、债权人</strong>提供覆盖案件受理、债权智能审核、万人线上债权人会议、全渠道电子送达与资金监管的端到端解决方案。
-          </p>
-
-          <!-- 交互操作按钮区 -->
+          <!-- 行动按钮组 -->
           <div class="hero-actions">
-            <el-button
-              type="primary"
-              size="large"
-              class="hero-btn-primary"
-              id="hero-btn-book"
-              @click="handleVisitDemo"
-            >
-              <el-icon><Calendar /></el-icon>
-              免费体验
-            </el-button>
+            <router-link to="/#contact" class="hero-btn-primary">
+              <el-icon><Service /></el-icon>
+              联系我们
+            </router-link>
 
-            <a href="#services" class="hero-btn-secondary" id="hero-btn-explore">
+            <router-link to="/#services" class="hero-btn-secondary">
               <el-icon><Compass /></el-icon>
               探索三大核心服务
-            </a>
+            </router-link>
           </div>
         </div>
 
@@ -68,20 +58,31 @@
               <div class="deco-grid-bg"></div>
 
               <div class="quadrant-cards-grid">
-                <!-- 悬浮卡片 1：在线会议 -->
+                <!-- 悬浮卡片 1：破产案件管理 -->
                 <div class="quadrant-float-card card-meeting">
                   <div class="card-icon-squircle green">
+                    <el-icon><Briefcase /></el-icon>
+                  </div>
+                  <div class="card-text-group">
+                    <div class="card-title">破产案件管理</div>
+                    <div class="card-subtitle">全流程数字化 · 智能办案</div>
+                  </div>
+                </div>
+
+                <!-- 悬浮卡片 2：债权人线上会议 -->
+                <div class="quadrant-float-card card-notice">
+                  <div class="card-icon-squircle amber">
                     <el-icon><VideoCamera /></el-icon>
                   </div>
                   <div class="card-text-group">
-                    <div class="card-title">在线会议</div>
+                    <div class="card-title">债权人线上会议</div>
                     <div class="card-subtitle">万人无延时 · 实时统筹</div>
                   </div>
                 </div>
 
-                <!-- 悬浮卡片 2：消息送达 -->
-                <div class="quadrant-float-card card-notice">
-                  <div class="card-icon-squircle amber">
+                <!-- 悬浮卡片 3：消息送达 -->
+                <div class="quadrant-float-card card-vote">
+                  <div class="card-icon-squircle teal">
                     <el-icon><Promotion /></el-icon>
                   </div>
                   <div class="card-text-group">
@@ -90,24 +91,13 @@
                   </div>
                 </div>
 
-                <!-- 悬浮卡片 3：在线表决 -->
-                <div class="quadrant-float-card card-vote">
-                  <div class="card-icon-squircle teal">
-                    <el-icon><DataAnalysis /></el-icon>
-                  </div>
-                  <div class="card-text-group">
-                    <div class="card-title">在线表决</div>
-                    <div class="card-subtitle">多组别自动计票 · 穿透核验</div>
-                  </div>
-                </div>
-
-                <!-- 悬浮卡片 4：自动存证 -->
+                <!-- 悬浮卡片 4：存证服务 -->
                 <div class="quadrant-float-card card-evidence">
                   <div class="card-icon-squircle royal-blue">
                     <el-icon><Lock /></el-icon>
                   </div>
                   <div class="card-text-group">
-                    <div class="card-title">自动存证</div>
+                    <div class="card-title">存证服务</div>
                     <div class="card-subtitle">区块链存证 · 全程留痕可溯</div>
                   </div>
                 </div>
@@ -121,16 +111,13 @@
 </template>
 
 <script setup lang="ts">
-const handleVisitDemo = () => {
-  window.open('https://www.yunzhipo.com/', '_blank');
-};
 </script>
 
 <style scoped>
 .hero-section {
   position: relative;
-  padding-top: 130px;
-  padding-bottom: 70px;
+  padding-top: 160px;
+  padding-bottom: 110px;
   background: var(--hero-bg-gradient);
   overflow: hidden;
   border-bottom: 1px solid var(--border-subtle);
@@ -181,8 +168,8 @@ const handleVisitDemo = () => {
 /* 栅格布局 */
 .hero-layout {
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  gap: 48px;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 56px;
   align-items: center;
   position: relative;
   z-index: 2;
@@ -223,12 +210,12 @@ const handleVisitDemo = () => {
 }
 
 .hero-main-title {
-  font-size: 46px;
+  font-size: 66px;
   font-weight: 850;
   color: var(--text-title);
-  line-height: 1.22;
+  line-height: 1.5;
   letter-spacing: -1px;
-  margin-bottom: 20px;
+  margin-bottom: 0;
 }
 
 .gradient-text {
@@ -238,52 +225,41 @@ const handleVisitDemo = () => {
   display: inline-block;
 }
 
-.hero-desc {
-  font-size: 16px;
-  color: var(--text-regular);
-  line-height: 1.75;
-  margin-bottom: 24px;
-}
-
-.hero-desc strong {
-  color: var(--text-title);
-  font-weight: 600;
-}
-
-/* 行动按钮 */
 .hero-actions {
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-top: 32px;
+  margin-top: 80px;
 }
 
 .hero-btn-primary {
-  padding: 14px 28px;
+  padding: 16px 32px;
   font-size: 16px;
   font-weight: 600;
   border-radius: var(--radius-pill);
   background: var(--primary-gradient);
   border: none;
-  box-shadow: 0 8px 24px rgba(13, 83, 214, 0.3);
+  box-shadow: 0 8px 28px rgba(13, 83, 214, 0.35);
   transition: all 0.25s ease;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   height: auto;
+  text-decoration: none;
+  color: #fff;
 }
 
 .hero-btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(13, 83, 214, 0.4);
+  box-shadow: 0 14px 36px rgba(13, 83, 214, 0.45);
 }
 
 .hero-btn-secondary {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 24px;
-  font-size: 15px;
+  padding: 15px 28px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--text-title);
   background: #ffffff;
@@ -300,7 +276,7 @@ const handleVisitDemo = () => {
   transform: translateY(-1px);
 }
 
-/* 右侧 SaaS 协同控制台主视觉（4个悬浮框大小一致、规律分布在背景内） */
+/* 右侧 SaaS 协同控制台主视觉 */
 .hero-visual {
   position: relative;
   width: 100%;
@@ -312,8 +288,8 @@ const handleVisitDemo = () => {
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   border-radius: 28px;
-  padding: 16px 16px 18px;
-  min-height: 350px;
+  padding: 18px 18px 20px;
+  min-height: 440px;
   border: 1.5px solid rgba(255, 255, 255, 0.5);
   box-shadow: 
     0 28px 60px -12px rgba(26, 45, 90, 0.12),
@@ -351,7 +327,7 @@ const handleVisitDemo = () => {
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   border-radius: 20px;
-  padding: 24px 20px;
+  padding: 32px 28px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.4);
   display: flex;
@@ -369,32 +345,32 @@ const handleVisitDemo = () => {
 }
 
 .deco-tl {
-  width: 140px;
-  height: 140px;
+  width: 180px;
+  height: 180px;
   background: radial-gradient(circle, rgba(13, 83, 214, 0.14) 0%, rgba(13, 83, 214, 0) 70%);
   top: -30px;
   left: -30px;
 }
 
 .deco-tr {
-  width: 110px;
-  height: 110px;
+  width: 150px;
+  height: 150px;
   background: radial-gradient(circle, rgba(13, 83, 214, 0.12) 0%, rgba(13, 83, 214, 0) 70%);
   top: -25px;
   right: -25px;
 }
 
 .deco-bl {
-  width: 100px;
-  height: 100px;
+  width: 140px;
+  height: 140px;
   background: radial-gradient(circle, rgba(13, 83, 214, 0.1) 0%, rgba(13, 83, 214, 0) 70%);
   bottom: -20px;
   left: 10px;
 }
 
 .deco-br {
-  width: 120px;
-  height: 120px;
+  width: 160px;
+  height: 160px;
   background: radial-gradient(circle, rgba(13, 83, 214, 0.12) 0%, rgba(13, 83, 214, 0) 70%);
   bottom: -20px;
   right: -20px;
@@ -426,13 +402,13 @@ const handleVisitDemo = () => {
   backdrop-filter: blur(12px) saturate(140%);
   -webkit-backdrop-filter: blur(12px) saturate(140%);
   border: 1.5px solid rgba(255, 255, 255, 0.55);
-  border-radius: 18px;
-  padding: 14px 16px;
-  width: 240px;
-  min-height: 80px;
+  border-radius: 20px;
+  padding: 16px 20px;
+  width: 280px;
+  min-height: 96px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   box-shadow: 
     0 8px 20px -4px rgba(16, 28, 61, 0.06),
     0 2px 6px rgba(16, 28, 61, 0.02);
@@ -448,19 +424,19 @@ const handleVisitDemo = () => {
 
 .card-notice {
   top: 10px;
-  right: 10px;
+  right: 0;
   transform: rotate(2deg);
 }
 
 .card-vote {
   bottom: 20px;
-  left: 30px;
+  left: 0px;
   transform: rotate(1.5deg);
 }
 
 .card-evidence {
   bottom: 5px;
-  right: 20px;
+  right: 0;
   transform: rotate(-1.5deg);
 }
 
@@ -529,13 +505,13 @@ const handleVisitDemo = () => {
 
 /* 卡片图标（尺寸统一定制） */
 .card-icon-squircle {
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 22px;
+  font-size: 26px;
   color: #ffffff;
   flex-shrink: 0;
   transition: transform 0.3s ease;
@@ -569,13 +545,13 @@ const handleVisitDemo = () => {
 .card-text-group {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
   min-width: 0;
   flex: 1;
 }
 
 .card-title {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 800;
   color: #1e293b;
   letter-spacing: -0.2px;
@@ -584,7 +560,7 @@ const handleVisitDemo = () => {
 }
 
 .card-subtitle {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   color: #64748b;
   white-space: normal;
@@ -595,16 +571,16 @@ const handleVisitDemo = () => {
 /* 响应式断点适配 */
 @media screen and (max-width: 1440px) {
   .hero-main-title {
-    font-size: 42px;
+    font-size: 46px;
   }
 }
 
 @media screen and (max-width: 1200px) {
   .hero-main-title {
-    font-size: 38px;
+    font-size: 40px;
   }
   .hero-layout {
-    gap: 36px;
+    gap: 40px;
   }
 }
 

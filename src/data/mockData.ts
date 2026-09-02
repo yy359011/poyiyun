@@ -2,11 +2,9 @@ import type { StatItem, ProductService, RoleCollaborator, Testimonial, NavItem }
 
 export const navList: NavItem[] = [
   { name: '首页', href: '#hero' },
-  { name: '核心数据', href: '#statistics' },
   { name: '产品服务', href: '#services', isHot: true },
-  { name: '多方协同', href: '#roles' },
-  { name: '客户评价', href: '#testimonials' },
   { name: '联系我们', href: '#contact' },
+  { name: '动态资讯', href: '#news' },
 ];
 
 export const statisticsData: StatItem[] = [
@@ -124,7 +122,7 @@ export const productServices: ProductService[] = [
   {
     id: 'intelligent_notice',
     key: 'notice',
-    title: '智能电子送达与存证',
+    title: '智能消息送达与存证',
     subtitle: '嵌入业务或独立提供送达服务，多渠道阶梯推送与可核验电子保全证书',
     badge: '嵌入/独立 · 司法存证',
     desc: '消息送达系统既可以嵌入业务流程使用，也可独立对外提供电子送达服务，支持短信、微信、邮件、语音电话等多渠道阶梯式推送通知，覆盖破产受理、债权申报、债权人会议、债权审查等各类文书送达场景；区分普通通知与司法存证送达模式，完整记录通知发送、到达、已读全流程行为，存证类送达将送达数据上链固化，生成可核验的电子保全证书，支持结果与证书批量导出，可对接外部业务系统接口，为管理人完成文书告知、程序留证提供合规电子送达能力。',

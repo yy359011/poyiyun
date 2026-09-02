@@ -1,13 +1,5 @@
 <template>
   <div class="float-contact-widget" id="float-contact-bar">
-    <!-- 预约演示入口 -->
-    <el-tooltip content="预约专属演示" placement="left" effect="dark">
-      <button class="float-btn primary" @click="$emit('open-demo-dialog')">
-        <el-icon><Calendar /></el-icon>
-        <span class="btn-text">预约演示</span>
-      </button>
-    </el-tooltip>
-
     <!-- 电话咨询 -->
     <el-tooltip content="全国咨询热线: 400-820-9688" placement="left" effect="dark">
       <button class="float-btn hotline" @click="handleCall">
@@ -61,10 +53,6 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue';
 import { ElMessage } from 'element-plus';
-
-defineEmits<{
-  (e: 'open-demo-dialog'): void;
-}>();
 
 const showQr = ref(false);
 const showBackTop = ref(false);
@@ -122,17 +110,6 @@ onUnmounted(() => {
   transform: translateX(-4px);
   box-shadow: 0 6px 20px rgba(13, 83, 214, 0.25);
   color: var(--primary-color);
-}
-
-.float-btn.primary {
-  background: var(--primary-color);
-  color: #ffffff;
-  border-color: var(--primary-color);
-}
-
-.float-btn.primary:hover {
-  background: var(--primary-hover);
-  color: #ffffff;
 }
 
 .float-btn .el-icon {

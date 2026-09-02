@@ -2,10 +2,11 @@ import vue from '@vitejs/plugin-vue';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({ mode }) => {
+  const isProd = mode === 'production';
   return {
     plugins: [vue()],
-    base: '/poyiyun/',
+    base: isProd ? '/poyiyun/' : '/',
     resolve: {
       alias: {
         '@': path.resolve(__dirname, './src'),

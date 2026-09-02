@@ -17,9 +17,9 @@
         <div class="footer-links-col">
           <h4 class="footer-col-title">产品与服务</h4>
           <ul class="footer-link-list">
-            <li><a href="#services">案件全生命周期智能管理</a></li>
-            <li><a href="#services">万人线上债权人会议系统</a></li>
-            <li><a href="#services">全渠道智能电子送达与存证</a></li>
+            <li><router-link to="/#services">案件全生命周期智能管理</router-link></li>
+            <li><router-link to="/#services">万人线上债权人会议系统</router-link></li>
+            <li><router-link to="/#services">全渠道智能消息送达与存证</router-link></li>
           </ul>
         </div>
 

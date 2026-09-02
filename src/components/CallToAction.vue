@@ -1,104 +1,207 @@
 <template>
-  <section id="contact" class="cta-section">
+  <section id="contact" class="contact-section">
     <div class="yzp-container">
-      <div class="cta-card">
-        <!-- 装饰背景光效 -->
-        <div class="cta-glow-circle"></div>
+      <!-- 顶部标题区 -->
+      <div class="section-header">
+        <div class="section-tag">
+          <span class="dot"></span>
+          全天候响应 · 专业服务团队
+        </div>
+        <h2 class="section-title">联系我们 开启智慧协同之旅</h2>
+      </div>
 
-        <div class="cta-content-grid">
-          <!-- 左侧号召文案 -->
-          <div class="cta-text-side">
-            <div class="cta-tag">
-              <el-icon><Lightning /></el-icon>
-              限时申请 · 免费定制办案方案
+      <!-- 主体左右两栏 -->
+      <div class="ct-body">
+        <!-- 左栏：3 张联系卡 -->
+        <div class="ct-col-left">
+          <!-- 1. 全国咨询热线 -->
+          <div class="ct-card hotline-card">
+            <div class="card-deco-circle"></div>
+            <div class="hotline-head">
+              <div class="cc-icon">
+                <el-icon><Service /></el-icon>
+              </div>
+              <h3 class="cc-title">全国咨询热线</h3>
             </div>
-            <h2 class="cta-title">准备好让您的破产案件办理<br />更智慧、更合规、更高效了吗？</h2>
-            <p class="cta-desc">
-              立即预约 1 对 1 专家演示，获取针对您所在法院、破产管理人律所或金融机构的定制化破产重整数字化部署方案与专属试用账号。
-            </p>
-
-            <div class="cta-highlights">
-              <div class="hl-item">
-                <el-icon><CircleCheckFilled /></el-icon>
-                <span>30 分钟极速响应，专属资深司法顾问一对一深度演示</span>
-              </div>
-              <div class="hl-item">
-                <el-icon><CircleCheckFilled /></el-icon>
-                <span>免费提供全套标准化破产文书模板及清偿试算模型</span>
-              </div>
-              <div class="hl-item">
-                <el-icon><CircleCheckFilled /></el-icon>
-                <span>支持私有化部署、政务云部署与安全 SaaS 订阅模式</span>
-              </div>
-            </div>
-
-            <div class="cta-hotline-box">
-              <div class="hl-icon">
-                <el-icon><Phone /></el-icon>
-              </div>
-              <div class="hl-text">
-                <div class="hl-label">全国统一咨询与紧急办案热线</div>
-                <div class="hl-val">400-820-9688 <span class="hl-note">(7×24 小时服务支持)</span></div>
-              </div>
-            </div>
+            <p class="cc-desc">7×24小时为您提供产品咨询与售后服务</p>
+            <a href="tel:4008209688" class="cc-phone">400-820-9688</a>
           </div>
 
-          <!-- 右侧极简表单直达 -->
-          <div class="cta-form-side">
-            <div class="fast-booking-card">
-              <div class="card-head">
-                <h3 class="form-title">预约 1 对 1 专属演示</h3>
-                <p class="form-sub">填写以下信息，司法科技专家将在 30 分钟内与您联系</p>
+          <!-- 2. 区域联系方式 -->
+          <div class="ct-card region-card">
+            <div class="cc-head">
+              <div class="cc-icon small location">
+                <el-icon><LocationFilled /></el-icon>
+              </div>
+              <h3 class="cc-title-sm">区域联系方式</h3>
+            </div>
+            <ul class="region-list">
+              <li v-for="r in regionList" :key="r.name">
+                <span class="rl-name">{{ r.name }}</span>
+                <a :href="'tel:' + r.tel" class="rl-tel">{{ r.tel }}</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 3. 微信客服 -->
+          <div class="ct-card wechat-card">
+            <div class="wc-left">
+              <div class="cc-head">
+                <div class="cc-icon small wechat">
+                  <svg viewBox="0 0 32 32" width="18" height="18">
+                    <path fill="#ffffff" d="M12 4C6.5 4 2 7.8 2 12.6c0 2.7 1.5 5.1 3.8 6.7L5 22l3-1.5c1.2.3 2.4.5 3.7.5.3 0 .6 0 .9-.1-.2-.6-.3-1.2-.3-1.9 0-4.3 4.1-7.7 9.1-7.7.3 0 .6 0 .9.1C21.6 7 17.2 4 12 4zm-3 5a1.2 1.2 0 1 1 0 2.4A1.2 1.2 0 0 1 9 9zm6 0a1.2 1.2 0 1 1 0 2.4A1.2 1.2 0 0 1 15 9z"/>
+                    <path fill="#07c160" d="M30 19.8c0-3.9-3.9-7.1-8.7-7.1s-8.7 3.2-8.7 7.1c0 3.9 3.9 7.1 8.7 7.1.9 0 1.7-.1 2.5-.4l2.5 1.3-.8-2.2c2-1.3 3.3-3.4 3.3-5.8zm-11.5-2.6a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zm5.6 0a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z"/>
+                  </svg>
+                </div>
+                <h3 class="cc-title-sm">微信客服</h3>
+              </div>
+              <p class="wc-desc">扫码添加企业微信<br/>获取一对一对专属服务</p>
+            </div>
+            <div class="wc-qr">
+              <svg viewBox="0 0 100 100" width="100" height="100">
+                <rect width="100" height="100" fill="#ffffff"/>
+                <g fill="#1a1a1a">
+                  <!-- 左上定位块 -->
+                  <rect x="6" y="6" width="22" height="22"/>
+                  <rect x="10" y="10" width="14" height="14" fill="#ffffff"/>
+                  <rect x="14" y="14" width="6" height="6"/>
+                  <!-- 右上定位块 -->
+                  <rect x="72" y="6" width="22" height="22"/>
+                  <rect x="76" y="10" width="14" height="14" fill="#ffffff"/>
+                  <rect x="80" y="14" width="6" height="6"/>
+                  <!-- 左下定位块 -->
+                  <rect x="6" y="72" width="22" height="22"/>
+                  <rect x="10" y="76" width="14" height="14" fill="#ffffff"/>
+                  <rect x="14" y="80" width="6" height="6"/>
+                  <!-- 随机码点 -->
+                  <rect x="34" y="8" width="4" height="4"/>
+                  <rect x="42" y="8" width="4" height="4"/>
+                  <rect x="50" y="12" width="4" height="4"/>
+                  <rect x="58" y="8" width="4" height="4"/>
+                  <rect x="34" y="16" width="4" height="4"/>
+                  <rect x="46" y="20" width="4" height="4"/>
+                  <rect x="54" y="18" width="4" height="4"/>
+                  <rect x="62" y="20" width="4" height="4"/>
+                  <rect x="8" y="34" width="4" height="4"/>
+                  <rect x="16" y="38" width="4" height="4"/>
+                  <rect x="24" y="36" width="4" height="4"/>
+                  <rect x="34" y="32" width="4" height="4"/>
+                  <rect x="40" y="38" width="4" height="4"/>
+                  <rect x="48" y="34" width="4" height="4"/>
+                  <rect x="56" y="40" width="4" height="4"/>
+                  <rect x="64" y="36" width="4" height="4"/>
+                  <rect x="72" y="32" width="4" height="4"/>
+                  <rect x="80" y="38" width="4" height="4"/>
+                  <rect x="88" y="34" width="4" height="4"/>
+                  <rect x="10" y="46" width="4" height="4"/>
+                  <rect x="18" y="50" width="4" height="4"/>
+                  <rect x="28" y="48" width="4" height="4"/>
+                  <rect x="36" y="52" width="4" height="4"/>
+                  <rect x="44" y="46" width="4" height="4"/>
+                  <rect x="52" y="50" width="4" height="4"/>
+                  <rect x="60" y="48" width="4" height="4"/>
+                  <rect x="68" y="54" width="4" height="4"/>
+                  <rect x="76" y="46" width="4" height="4"/>
+                  <rect x="84" y="50" width="4" height="4"/>
+                  <rect x="90" y="54" width="4" height="4"/>
+                  <rect x="8" y="60" width="4" height="4"/>
+                  <rect x="16" y="64" width="4" height="4"/>
+                  <rect x="26" y="62" width="4" height="4"/>
+                  <rect x="34" y="68" width="4" height="4"/>
+                  <rect x="42" y="64" width="4" height="4"/>
+                  <rect x="50" y="60" width="4" height="4"/>
+                  <rect x="58" y="66" width="4" height="4"/>
+                  <rect x="66" y="62" width="4" height="4"/>
+                  <rect x="74" y="68" width="4" height="4"/>
+                  <rect x="82" y="64" width="4" height="4"/>
+                  <rect x="90" y="66" width="4" height="4"/>
+                  <rect x="34" y="76" width="4" height="4"/>
+                  <rect x="44" y="80" width="4" height="4"/>
+                  <rect x="52" y="76" width="4" height="4"/>
+                  <rect x="60" y="82" width="4" height="4"/>
+                  <rect x="68" y="78" width="4" height="4"/>
+                  <rect x="76" y="84" width="4" height="4"/>
+                  <rect x="84" y="80" width="4" height="4"/>
+                  <rect x="90" y="86" width="4" height="4"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右栏：在线留言表单 -->
+        <div class="ct-col-right">
+          <div class="ct-form-card">
+            <h3 class="cf-title">在线留言</h3>
+            <p class="cf-desc">请填写下方表单，我们的专属顾问将在24小时内与您取得联系。</p>
+
+            <el-form
+              ref="formRef"
+              :model="form"
+              :rules="rules"
+              label-position="top"
+              class="ct-form"
+              @submit.prevent="handleSubmit"
+            >
+              <div class="form-row two-col">
+                <el-form-item label="您的姓名" prop="name">
+                  <template #label>
+                    <span class="f-label">您的姓名 <span class="req">*</span></span>
+                  </template>
+                  <el-input v-model="form.name" placeholder="请输入姓名" size="large">
+                    <template #prefix>
+                      <el-icon><User /></el-icon>
+                    </template>
+                  </el-input>
+                </el-form-item>
+                <el-form-item prop="phone">
+                  <template #label>
+                    <span class="f-label">联系电话 <span class="req">*</span></span>
+                  </template>
+                  <el-input v-model="form.phone" placeholder="请输入手机号码" size="large">
+                    <template #prefix>
+                      <el-icon><Mobile /></el-icon>
+                    </template>
+                  </el-input>
+                </el-form-item>
               </div>
 
-              <el-form
-                ref="fastFormRef"
-                :model="formData"
-                :rules="rules"
-                label-position="top"
-                class="fast-form"
-              >
-                <el-form-item label="您的姓名" prop="name">
-                  <el-input
-                    v-model="formData.name"
-                    placeholder="例如：张律师 / 李法官"
-                    prefix-icon="User"
-                  />
-                </el-form-item>
+              <el-form-item label="公司名称" prop="company">
+                <template #label>
+                  <span class="f-label">公司名称</span>
+                </template>
+                <el-input v-model="form.company" placeholder="请输入您的公司名称" size="large">
+                  <template #prefix>
+                    <el-icon><OfficeBuilding /></el-icon>
+                  </template>
+                </el-input>
+              </el-form-item>
 
-                <el-form-item label="联系电话 (手机)" prop="phone">
-                  <el-input
-                    v-model="formData.phone"
-                    placeholder="请输入11位手机号码"
-                    prefix-icon="Phone"
-                  />
-                </el-form-item>
-
-                <el-form-item label="单位名称" prop="orgName">
-                  <el-input
-                    v-model="formData.orgName"
-                    placeholder="请输入您所在单位名称"
-                    prefix-icon="OfficeBuilding"
-                  />
-                </el-form-item>
-
-                <el-button
-                  type="primary"
+              <el-form-item prop="requirement">
+                <template #label>
+                  <span class="f-label">咨询需求 <span class="req">*</span></span>
+                </template>
+                <el-input
+                  v-model="form.requirement"
+                  type="textarea"
+                  :rows="5"
+                  placeholder="请简述您的需求，例如：产品演示、报价咨询、技术支持等..."
                   size="large"
-                  class="btn-submit-fast"
-                  :loading="submitting"
-                  @click="handleFastSubmit"
-                >
-                  <el-icon><Check /></el-icon>
-                  立即提交预约演示申请
-                </el-button>
+                  resize="none"
+                />
+              </el-form-item>
 
-                <div class="form-privacy-tip">
-                  <el-icon><Lock /></el-icon>
-                  严格遵守信息安全保密协议，您的个人与案情信息将得到银行级加密保护
-                </div>
-              </el-form>
-            </div>
+              <button type="submit" class="cf-submit" :disabled="submitting">
+                <span v-if="!submitting">提交信息</span>
+                <span v-else>提交中...</span>
+                <el-icon v-if="!submitting"><ArrowRight /></el-icon>
+              </button>
+
+              <p class="cf-privacy">
+                提交即表示您同意我们的
+                <a href="javascript:void(0)">隐私政策</a>
+              </p>
+            </el-form>
           </div>
         </div>
       </div>
@@ -108,247 +211,456 @@
 
 <script setup lang="ts">
 import { ref, reactive } from 'vue';
-import type { FormInstance, FormRules } from 'element-plus';
-import { ElMessage } from 'element-plus';
+import { ElMessage, type FormInstance, type FormRules } from 'element-plus';
 
-const fastFormRef = ref<FormInstance>();
+const regionList = [
+  { name: '华东区域（总部）', tel: '021-88889999' },
+  { name: '华北区域（北京）', tel: '010-66667777' },
+  { name: '华南区域（深圳）', tel: '0755-88886666' },
+];
+
+const formRef = ref<FormInstance>();
 const submitting = ref(false);
-
-const formData = reactive({
+const form = reactive({
   name: '',
   phone: '',
-  orgName: '',
+  company: '',
+  requirement: '',
 });
-
-const rules = reactive<FormRules>({
+const rules: FormRules = {
   name: [{ required: true, message: '请输入您的姓名', trigger: 'blur' }],
   phone: [
     { required: true, message: '请输入联系电话', trigger: 'blur' },
-    { pattern: /^1[3-9]\d{9}$/, message: '请输入正确的11位手机号', trigger: 'blur' }
+    { pattern: /^1[3-9]\d{9}$/, message: '请输入有效的手机号码', trigger: 'blur' },
   ],
-  orgName: [{ required: true, message: '请输入单位名称', trigger: 'blur' }],
-});
+  requirement: [{ required: true, message: '请简述您的咨询需求', trigger: 'blur' }],
+};
 
-const handleFastSubmit = async () => {
-  if (!fastFormRef.value) return;
-  await fastFormRef.value.validate((valid) => {
-    if (valid) {
-      submitting.value = true;
-      setTimeout(() => {
-        submitting.value = false;
-        ElMessage.success('预约演示申请提交成功！专属司法信息化顾问将在30分钟内与您联系。');
-        formData.name = '';
-        formData.phone = '';
-        formData.orgName = '';
-      }, 1000);
-    }
+const handleSubmit = async () => {
+  if (!formRef.value) return;
+  await formRef.value.validate(async (valid) => {
+    if (!valid) return;
+    submitting.value = true;
+    await new Promise((r) => setTimeout(r, 900));
+    submitting.value = false;
+    ElMessage.success('提交成功，专属顾问将在24小时内与您联系！');
+    formRef.value?.resetFields();
   });
 };
 </script>
 
 <style scoped>
-.cta-section {
+.contact-section {
   padding: 80px 0;
-  background-color: #ffffff;
+  background: #f5f7fb;
 }
 
-.cta-card {
-  background: linear-gradient(135deg, #0a2540 0%, #0d53d6 60%, #1a73e8 100%);
-  border-radius: var(--radius-xl);
-  padding: 56px 48px;
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 24px 60px rgba(13, 83, 214, 0.25);
-  color: #ffffff;
-}
-
-.cta-glow-circle {
-  position: absolute;
-  top: -100px;
-  right: -100px;
-  width: 500px;
-  height: 500px;
+/* section-tag 内的圆点装饰 */
+.section-tag .dot {
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 70%);
-  pointer-events: none;
+  background: var(--primary-color);
 }
 
-.cta-content-grid {
+/* 主体两栏 */
+.ct-body {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 48px;
-  align-items: center;
-  position: relative;
-  z-index: 2;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 28px;
+  align-items: start;
 }
 
-/* 左侧内容 */
-.cta-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(255, 255, 255, 0.18);
-  color: #ffd666;
-  font-size: 13px;
-  font-weight: 700;
-  padding: 4px 14px;
-  border-radius: var(--radius-pill);
-  margin-bottom: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-}
-
-.cta-title {
-  font-size: 36px;
-  font-weight: 850;
-  line-height: 1.25;
-  margin-bottom: 16px;
-  letter-spacing: -0.5px;
-}
-
-.cta-desc {
-  font-size: 15px;
-  color: rgba(255, 255, 255, 0.85);
-  line-height: 1.7;
-  margin-bottom: 28px;
-}
-
-.cta-highlights {
+.ct-col-left {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-bottom: 32px;
+  gap: 20px;
 }
 
-.hl-item {
+.ct-col-right {
+  display: flex;
+}
+
+/* 卡片通用 */
+.ct-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 28px 30px;
+  box-shadow: 0 4px 24px rgba(16, 24, 40, 0.06);
+  border: 1px solid rgba(16, 24, 40, 0.04);
+}
+
+/* 1. 全国咨询热线 */
+.hotline-card {
+  overflow: hidden;
+}
+
+.card-deco-circle {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: #eef3ff;
+  z-index: 0;
+}
+
+.hotline-head {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.95);
+  gap: 12px;
+  margin-bottom: 6px;
+  position: relative;
+  z-index: 1;
 }
 
-.hl-item .el-icon {
-  color: #52c41a;
-  font-size: 16px;
+.hotline-card .cc-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #e8f0ff;
+  color: #0d53d6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
   flex-shrink: 0;
 }
 
-.cta-hotline-box {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  background: rgba(0, 0, 0, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  padding: 14px 20px;
-  border-radius: var(--radius-lg);
+.hotline-card .cc-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #1a1a1a;
 }
 
-.hl-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--primary-color);
+.hotline-card .cc-desc {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.hotline-card .cc-phone {
+  font-size: 34px;
+  font-weight: 900;
+  color: #0d53d6;
+  text-decoration: none;
+  letter-spacing: 1px;
+  font-family: 'Plus Jakarta Sans', 'Helvetica Neue', sans-serif;
+  position: relative;
+  z-index: 1;
+  transition: opacity 0.2s;
+}
+
+.hotline-card .cc-phone:hover {
+  opacity: 0.7;
+}
+
+/* 2. 区域联系方式 */
+.cc-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.cc-icon.small {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.cc-icon.location {
+  background: #e8f0ff;
+  color: #0d53d6;
+}
+
+.cc-icon.wechat {
+  background: #07c160;
   color: #ffffff;
 }
 
-.hl-text {
-  display: flex;
-  flex-direction: column;
-}
-
-.hl-label {
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.75);
-}
-
-.hl-val {
-  font-size: 20px;
+.cc-title-sm {
+  font-size: 17px;
   font-weight: 800;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #1a1a1a;
+}
+
+.region-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.region-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 1px solid #eef0f4;
+}
+
+.region-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.region-list li:first-of-type {
+  padding-top: 0;
+}
+
+.rl-name {
+  font-size: 15px;
+  color: #444;
+  font-weight: 500;
+}
+
+.rl-tel {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0d53d6;
+  text-decoration: none;
+  font-family: 'Plus Jakarta Sans', 'Helvetica Neue', sans-serif;
   letter-spacing: 0.5px;
 }
 
-.hl-note {
-  font-size: 12px;
-  font-weight: normal;
-  color: rgba(255, 255, 255, 0.8);
+.rl-tel:hover {
+  opacity: 0.7;
 }
 
-/* 右侧快速表单卡 */
-.fast-booking-card {
-  background: #ffffff;
-  border-radius: var(--radius-lg);
-  padding: 32px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
-  color: var(--text-main);
+/* 3. 微信客服 */
+.wechat-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 }
 
-.card-head {
-  margin-bottom: 20px;
-  text-align: center;
+.wc-left {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
-.form-title {
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--text-title);
-  margin-bottom: 4px;
-}
-
-.form-sub {
-  font-size: 12px;
-  color: var(--text-secondary);
-}
-
-.fast-form :deep(.el-form-item__label) {
+.wc-desc {
   font-size: 13px;
-  font-weight: 600;
-  color: var(--text-title);
-  padding-bottom: 4px;
+  color: #888;
+  line-height: 1.7;
+  margin-bottom: 14px;
 }
 
-.btn-submit-fast {
-  width: 100%;
-  margin-top: 12px;
+.wc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
   font-weight: 700;
-  font-size: 15px;
-  border-radius: var(--radius-md);
-  background: var(--primary-gradient);
-  border: none;
-  box-shadow: 0 6px 18px rgba(13, 83, 214, 0.3);
+  color: #0d53d6;
+  text-decoration: none;
+  transition: gap 0.2s;
+  width: fit-content;
 }
 
-.form-privacy-tip {
+.wc-link:hover {
+  gap: 8px;
+}
+
+.wc-qr {
+  width: 110px;
+  height: 110px;
+  padding: 5px;
+  background: #f5f7fb;
+  border-radius: 10px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  font-size: 11px;
-  color: var(--text-muted);
-  margin-top: 14px;
-  text-align: center;
 }
 
-/* 响应式适配 */
-@media screen and (max-width: 1200px) {
-  .cta-content-grid {
+.wc-qr svg {
+  border-radius: 4px;
+}
+
+/* 右栏：表单卡 */
+.ct-form-card {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 36px 36px 32px;
+  box-shadow: 0 4px 24px rgba(16, 24, 40, 0.06);
+  border: 1px solid rgba(16, 24, 40, 0.04);
+}
+
+.cf-title {
+  font-size: 26px;
+  font-weight: 850;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+}
+
+.cf-desc {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+/* Element Plus 表单覆盖 */
+.ct-form :deep(.el-form-item) {
+  margin-bottom: 18px;
+}
+
+.ct-form :deep(.el-form-item__label) {
+  display: none;
+}
+
+.f-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 8px;
+}
+
+.f-label .req {
+  color: #f5222d;
+  margin-left: 2px;
+}
+
+.ct-form :deep(.el-input__wrapper) {
+  border-radius: 10px;
+  padding: 4px 12px;
+  box-shadow: 0 0 0 1px #e2e6ef inset;
+  transition: all 0.2s;
+}
+
+.ct-form :deep(.el-input__wrapper.is-focus) {
+  box-shadow: 0 0 0 1px #0d53d6 inset, 0 0 0 3px rgba(13, 83, 214, 0.1);
+}
+
+.ct-form :deep(.el-input__inner) {
+  font-size: 14px;
+  height: 38px;
+  line-height: 38px;
+}
+
+.ct-form :deep(.el-textarea__inner) {
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  box-shadow: 0 0 0 1px #e2e6ef inset;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.ct-form :deep(.el-textarea__inner:focus) {
+  box-shadow: 0 0 0 1px #0d53d6 inset, 0 0 0 3px rgba(13, 83, 214, 0.1);
+}
+
+.ct-form :deep(.el-input__prefix-inner) {
+  color: #b0b7c3;
+}
+
+/* 两列并排行 */
+.form-row.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-row.two-col :deep(.el-form-item) {
+  margin-bottom: 18px;
+}
+
+/* 提交按钮 */
+.cf-submit {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #0d53d6;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  padding: 15px 0;
+  cursor: pointer;
+  transition: all 0.25s;
+  margin-top: 6px;
+  font-family: inherit;
+}
+
+.cf-submit:hover:not(:disabled) {
+  background: #0a44b0;
+  box-shadow: 0 8px 24px rgba(13, 83, 214, 0.35);
+  transform: translateY(-1px);
+  gap: 12px;
+}
+
+.cf-submit:disabled {
+  background: #94a8cf;
+  cursor: not-allowed;
+}
+
+.cf-submit .el-icon {
+  font-size: 18px;
+}
+
+.cf-privacy {
+  text-align: center;
+  font-size: 12px;
+  color: #999;
+  margin-top: 16px;
+}
+
+.cf-privacy a {
+  color: #0d53d6;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.cf-privacy a:hover {
+  text-decoration: underline;
+}
+
+/* 响应式 */
+@media screen and (max-width: 1024px) {
+  .ct-body {
     grid-template-columns: 1fr;
   }
 }
 
-@media screen and (max-width: 768px) {
-  .cta-card {
-    padding: 32px 20px;
+@media screen and (max-width: 640px) {
+  .contact-section {
+    padding: 48px 0;
   }
-  .cta-title {
+  .form-row.two-col {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .ct-card,
+  .ct-form-card {
+    padding: 22px 20px;
+  }
+  .hotline-card .cc-phone {
     font-size: 26px;
   }
-  .fast-booking-card {
-    padding: 20px;
+  .wechat-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .wc-qr {
+    align-self: center;
   }
 }
 </style>
